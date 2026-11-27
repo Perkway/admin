@@ -5,7 +5,8 @@ import { signOut } from '../sign-in/actions'
 export default async function Dashboard() {
   const supabase = await serverSupabase()
   const { data, error } = await supabase.auth.getUser()
-  if (error || !isAdmin(data.user)) redirect('/sign-in')
+  if (error || !data.user?.email_confirmed_at) redirect('/sign-in')
+  if (!isAdmin(data.user)) redirect('/account')
 
   return (
     <div className="dashboard">

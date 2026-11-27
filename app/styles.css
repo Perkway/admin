@@ -33,6 +33,32 @@ a { color: var(--green); font-weight: 650; text-underline-offset: .18em; }
 .auth-notice { margin: 1.25rem 0 0; padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; background: #eef5ee; line-height: 1.5; font-size: .9rem; }
 .auth-notice p { margin: .4rem 0 .75rem; }
 .field-hint { color: var(--muted); font-size: .8rem; margin: -.65rem 0 1rem; }
-.account-details { display: grid; gap: .5rem; background: white; border: 1px solid var(--border); border-radius: .8rem; padding: 1.25rem; max-width: 30rem; }
+.account-details { display: grid; gap: .45rem; margin: 1.25rem 0; }
 .account-details dt { font-weight: 650; }
 .account-details dd { margin: 0 0 .5rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.portal-brand { color: inherit; text-decoration: none; }
+.portal-nav { display: flex; gap: .25rem; }
+.portal-nav a {
+  padding: .55rem .75rem;
+  border-radius: .55rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.portal-nav a:hover, .portal-nav a[aria-current="page"] { background: #e9f1e8; color: var(--green); }
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  max-width: 46rem;
+  margin-top: 1.5rem;
+}
+.balance-card, .settings-card {
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+}
+.balance-card h2, .settings-card h2 { margin: 0; font-size: 1.05rem; }
+.balance-amount { margin: .5rem 0; font-size: 2rem; font-weight: 700; }
+.settings-card { max-width: 30rem; margin-top: 1.5rem; }

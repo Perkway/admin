@@ -1,0 +1,18 @@
+import Link from 'next/link'
+
+export default function PortalShell({ current, children }) {
+  return (
+    <div className="dashboard portal">
+      <header>
+        <Link href="/" className="brand portal-brand">
+          <span className="mark" aria-hidden="true">P</span> Perkway
+        </Link>
+        <nav aria-label="Main navigation" className="portal-nav">
+          <Link href="/" aria-current={current === 'home' ? 'page' : undefined}>Home</Link>
+          <Link href="/settings" aria-current={current === 'settings' ? 'page' : undefined}>Settings</Link>
+        </nav>
+      </header>
+      <main>{children}</main>
+    </div>
+  )
+}

@@ -1,0 +1,27 @@
+import Link from 'next/link'
+import PortalShell from '../portal-shell'
+import { isAdmin, requireUser } from '../../lib/supabase'
+import { signOut } from '../sign-in/actions'
+
+export default async function Settings({ searchParams }) {
+  const user = await requireUser()
+  const { signOut: signOutStatus } = await searchParams
+
+  return (
+    <PortalShell current="settings">
+      <h1>Settings</h1>
+      <section className="settings-card" aria-labelledby="account-heading">
+        <h2 id="account-heading">Account</h2>
+        <dl className="account-details">
+          <dt>Email address</dt>
+          <dd>{user.email}</dd>
+          <dt>Email status</dt>
+          <dd>Verified</dd>
+        </dl>
+        {isAdmin(user) && <p><Link href="/dashboard">Admin dashboard</Link></p>}
+        {signOutStatus === 'failed' && <p className="error" role="alert">Could not sign out. Try again.</p>}
+        <form action={signOut}><button className="secondary">Sign out</button></form>
+      </section>
+    </PortalShell>
+  )
+}

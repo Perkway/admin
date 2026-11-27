@@ -1,7 +1,7 @@
 'use server'
 
 import { redirect } from 'next/navigation'
-import { isAdmin, serverSupabase } from '../../lib/supabase'
+import { serverSupabase } from '../../lib/supabase'
 
 export async function signIn(_previous, formData) {
   const email = String(formData.get('email') ?? '').trim()
@@ -17,7 +17,7 @@ export async function signIn(_previous, formData) {
     return { error: 'Sign-in failed. Check your email and password and try again.' }
   }
 
-  redirect(isAdmin(data.user) ? '/dashboard' : '/account')
+  redirect('/')
 }
 
 export async function signUp(_previous, formData) {
@@ -55,6 +55,6 @@ export async function signUp(_previous, formData) {
 export async function signOut() {
   const supabase = await serverSupabase({ writable: true })
   const { error } = await supabase.auth.signOut({ scope: 'local' })
-  if (error) redirect('/account?signOut=failed')
+  if (error) redirect('/settings?signOut=failed')
   redirect('/sign-in')
 }

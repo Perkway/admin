@@ -11,3 +11,9 @@ Next.js account and admin portal backed by Supabase Auth.
 On Vercel, use the Next.js framework preset. Set the Supabase URL and publishable key, `APP_URL` to the production origin, and the admin allowlist as needed. Set the Supabase Site URL to the production origin and allowlist its exact `/auth/callback` URL. For preview sign-up, allowlist the preview callback URL as well. Configure custom SMTP in Supabase to send confirmation emails to public users.
 
 Run `npm run build` to verify the production build locally.
+
+## Local development account
+
+Run `supabase init` and `supabase start` for a local Supabase instance. Set `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321` and use the local publishable and secret keys printed by `supabase status`. Store the secret key as `SUPABASE_SECRET_KEY` in the ignored `.env.local` file.
+
+Run `npm run seed:dev-account`. The command creates and verifies a confirmed regular account using `demo@perkway.test` and `PerkwayDev-Only-2026!`. The seed command only connects to the local Supabase endpoint.

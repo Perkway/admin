@@ -7,7 +7,7 @@ import StripeAccountForm from './stripe-account-form'
 
 export default async function Dashboard() {
   const user = await requireUser()
-  if (!isAdmin(user)) redirect('/')
+  if (!isAdmin(user)) redirect('/balances')
 
   return (
     <PortalShell>

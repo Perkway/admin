@@ -38,7 +38,7 @@ export default async function BalanceDetails({ params, searchParams }) {
 
   return (
     <PortalShell current="home">
-      <Link className="balance-back" href="/">← All balances</Link>
+      <Link className="balance-back" href="/balances">← All balances</Link>
       <h1>{benefit.name} balance</h1>
       <div className="balance-grid">
         <section className="balance-card">

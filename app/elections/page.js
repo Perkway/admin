@@ -25,7 +25,7 @@ export default async function Elections() {
 
   return (
     <PortalShell current="home">
-      <Link className="balance-back" href="/">← All balances</Link>
+      <Link className="balance-back" href="/balances">← All balances</Link>
       <h1>Monthly elections</h1>
       {error && <p className="error" role="alert">Could not load elections.</p>}
       {!error && plans.length === 0 && <p className="muted">Your employer needs to enroll you before you can make monthly elections.</p>}

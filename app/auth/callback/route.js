@@ -7,7 +7,7 @@ export async function GET(request) {
     const supabase = await serverSupabase({ writable: true })
     const { error, data } = await supabase.auth.exchangeCodeForSession(code)
     if (!error && data.user?.email_confirmed_at) {
-      return new NextResponse(null, { status: 303, headers: { Location: '/' } })
+      return new NextResponse(null, { status: 303, headers: { Location: '/balances' } })
     }
   }
   return new NextResponse(null, { status: 303, headers: { Location: '/sign-in?confirmation=failed' } })

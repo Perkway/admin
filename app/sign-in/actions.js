@@ -17,7 +17,7 @@ export async function signIn(_previous, formData) {
     return { error: 'Sign-in failed. Check your email and password and try again.' }
   }
 
-  redirect('/')
+  redirect('/balances')
 }
 
 export async function signUp(_previous, formData) {

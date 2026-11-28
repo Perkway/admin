@@ -27,3 +27,129 @@ button:disabled { opacity: .7; cursor: wait; }
 .dashboard header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem max(1.25rem, calc((100vw - 64rem) / 2)); background: white; border-bottom: 1px solid var(--border); }
 .dashboard main { max-width: 66.5rem; margin-inline: auto; padding: 1.5rem 1.25rem; }
 .secondary { background: white; color: var(--green); border-color: var(--border); }
+
+a { color: var(--green); font-weight: 650; text-underline-offset: .18em; }
+.auth-switch { margin: 1.5rem 0 0; padding-top: 1.15rem; border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
+.auth-notice { margin: 1.25rem 0 0; padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; background: #eef5ee; line-height: 1.5; font-size: .9rem; }
+.auth-notice p { margin: .4rem 0 .75rem; }
+.field-hint { color: var(--muted); font-size: .8rem; margin: -.65rem 0 1rem; }
+.account-details { display: grid; gap: .45rem; margin: 1.25rem 0; }
+.account-details dt { font-weight: 650; }
+.account-details dd { margin: 0 0 .5rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.portal-brand { color: inherit; text-decoration: none; }
+.portal-nav { display: flex; gap: .25rem; }
+.portal-nav a {
+  padding: .55rem .75rem;
+  border-radius: .55rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.portal-nav a:hover, .portal-nav a[aria-current="page"] { background: #e9f1e8; color: var(--green); }
+.portal-account { position: relative; }
+.portal-account summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .75rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  color: var(--green);
+  font-weight: 650;
+  cursor: pointer;
+}
+.portal-account summary::-webkit-details-marker { display: none; }
+.portal-account summary:hover, .portal-account[open] summary { background: #e9f1e8; }
+.portal-account-panel {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 0;
+  top: calc(100% + .4rem);
+  width: 11rem;
+  padding: .3rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  box-shadow: 0 8px 24px #23463120;
+}
+.portal-account-panel a, .portal-account-panel button {
+  display: block;
+  width: 100%;
+  padding: .55rem .65rem;
+  border: 0;
+  border-radius: .4rem;
+  background: white;
+  color: var(--green);
+  text-align: start;
+  text-decoration: none;
+}
+.portal-account-panel a:hover, .portal-account-panel button:hover { background: #e9f1e8; }
+@media (max-width: 34rem) {
+  .portal-nav { order: 1; flex-basis: 100%; }
+}
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  max-width: 46rem;
+  margin-top: 1.5rem;
+}
+.balance-card, .settings-card {
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+}
+.balance-card h2, .settings-card h2 { margin: 0; font-size: 1.05rem; }
+.balance-amount { margin: .5rem 0; font-size: 2rem; font-weight: 700; }
+.settings-card { max-width: 30rem; margin-top: 1.5rem; }
+
+.balance-link { color: inherit; text-decoration: none; font-weight: inherit; }
+.balance-link:hover { border-color: var(--green); }
+.balance-link h2 { color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
+.balance-back { display: inline-block; margin-top: 1rem; }
+.amount-form { display: grid; gap: .45rem; max-width: 24rem; margin-top: 1rem; }
+.amount-form label, .amount-form input { margin: 0; }
+.amount-form select { font: inherit; min-height: 2.8rem; background: white; color: inherit; border: 1px solid var(--border); border-radius: .5rem; padding-inline: .75rem; }
+.amount-form button { justify-self: start; margin-top: .5rem; }
+.transaction-card { margin-top: 1rem; max-width: 46rem; overflow-x: auto; }
+.transaction-card > .muted, .transaction-card > .error { margin-top: .75rem; }
+.transaction-card table { width: 100%; border-collapse: collapse; margin-top: .75rem; font-size: .95rem; }
+.transaction-card th, .transaction-card td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.transaction-card th:last-child, .transaction-card td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.transaction-pagination { display: flex; justify-content: space-between; gap: 1rem; margin-top: .85rem; }
+
+.portal header { flex-wrap: wrap; }
+.claims-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.75rem 0 1rem; max-width: 46rem; }
+.claims-heading h1 { margin: 0; }
+.primary-link { display: inline-flex; align-items: center; min-height: 2.8rem; padding: .6rem 1rem; border-radius: .5rem; background: var(--green); color: white; text-decoration: none; }
+.primary-link:hover { filter: brightness(.92); }
+.claim-panel { max-width: 36rem; margin-top: 1rem; }
+.claim-form { max-width: none; margin: 0; }
+.claim-form textarea { resize: vertical; border: 1px solid var(--border); border-radius: .5rem; padding: .65rem .75rem; font: inherit; }
+.claim-form label:not(:first-of-type) { margin-top: .45rem; }
+.claim-list { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+.claim-list li + li { margin-top: .65rem; }
+.claim-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border: 1px solid var(--border); border-radius: .8rem; background: white; padding: 1rem; color: inherit; font-weight: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.claim-row:hover { border-color: var(--green); }
+.claim-row > span { display: grid; gap: .3rem; }
+.claim-row-summary { justify-items: end; }
+.claim-row-summary strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.claim-status { display: inline-block; border-radius: .4rem; background: #e9f1e8; color: var(--green); padding: .15rem .5rem; font-size: .8rem; font-weight: 650; text-transform: capitalize; }
+.claim-notes { white-space: pre-wrap; }
+.bank-list { margin-bottom: 1rem; }
+.bank-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+.bank-list ~ button { margin-top: .75rem; }
+.plan-fieldset { display: grid; gap: .45rem; margin: .6rem 0 0; border: 1px solid var(--border); border-radius: .6rem; padding: .75rem; min-width: 0; }
+.plan-fieldset legend { font-weight: 650; }
+.checkbox-label { display: flex; align-items: center; gap: .5rem; }
+.amount-form input[type="checkbox"] { width: 1rem; min-height: auto; }
+
+.claim-detail-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.roster-account, .roster-payroll { overflow-wrap: anywhere; }
+.roster-payroll { margin-top: .4rem; }
+.roster-payroll > summary { color: var(--green); cursor: pointer; }
+.payroll-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
+.payroll-totals dd { margin: .35rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.claim-filter { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }

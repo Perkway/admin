@@ -1,0 +1,180 @@
+.page {
+  --ink: #162d23;
+  --leaf: #1e4937;
+  --paper: #f8f8ef;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100svh;
+}
+
+.page :focus-visible { outline-color: #1a684a; }
+
+.header,
+.main {
+  width: min(100% - 5rem, 77.5rem);
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 6rem;
+  border-bottom: 1px solid #d8dfd4;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--ink);
+  font-size: 1.55rem;
+  font-weight: 760;
+  letter-spacing: -.065em;
+  text-decoration: none;
+}
+
+.brandIcon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .18rem;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  border-radius: .5rem;
+  background: var(--leaf);
+}
+
+.brandIcon i {
+  display: block;
+  width: .21rem;
+  height: .8rem;
+  border-radius: .3rem;
+  background: #e0ebaa;
+  transform: rotate(30deg);
+}
+
+.brandIcon i:first-child { height: .49rem; margin-top: .26rem; }
+
+.navigation,
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(.9rem, 2.5vw, 2.2rem);
+}
+
+.navigation a,
+.heroActions a {
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 650;
+}
+
+.navigation a:not(.navButton):hover,
+.textLink:hover { text-decoration: underline; }
+
+.navigation .navButton,
+.heroActions .primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  min-height: 2.8rem;
+  padding: .6rem 1rem;
+  border-radius: 100vw;
+  color: white;
+  background: var(--leaf);
+}
+
+.navigation .navButton:hover,
+.heroActions .primaryButton:hover { background: #143629; }
+
+.hero {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 1.4rem;
+  color: var(--leaf);
+  font-size: .73rem;
+  font-weight: 760;
+  letter-spacing: .115em;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.9rem, 7.5vw, 7.25rem);
+  line-height: .99;
+  font-weight: 660;
+  letter-spacing: -.079em;
+}
+
+.hero h1 em {
+  display: block;
+  margin-top: .11em;
+  font: italic 400 .95em/.97 Georgia, serif;
+  letter-spacing: -.08em;
+  color: #35604c;
+}
+
+.intro {
+  max-width: 34rem;
+  margin: 1.6rem auto 1.5rem;
+  color: #43584d;
+  line-height: 1.65;
+  font-size: 1.03rem;
+}
+
+.heroActions { flex-wrap: wrap; justify-content: center; }
+
+.heroActions .primaryButton { min-height: 3.1rem; padding-inline: 1.15rem; }
+.textLink { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.8rem; }
+
+.benefits {
+  padding-block: 2.55rem 4rem;
+  border-top: 1px solid #d8dfd4;
+  scroll-margin-top: 1rem;
+}
+
+.benefits h2 {
+  margin: 0 0 1.3rem;
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  letter-spacing: -.06em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+}
+
+.cards article {
+  background: #eaf0e5;
+  border: 1px solid #dce4d7;
+  border-radius: .85rem;
+  padding: clamp(1.1rem, 2vw, 1.7rem);
+}
+
+.cards h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.15rem;
+  letter-spacing: -.035em;
+}
+
+.cards p { margin: 0; color: #43584d; line-height: 1.55; }
+
+@media (max-width: 800px) {
+  .header, .main { width: calc(100% - 2.5rem); }
+  .header { min-height: 4.75rem; }
+}
+
+@media (max-width: 540px) {
+  .benefitsLink { display: none; }
+  .navigation { gap: .8rem; }
+  .navigation a { font-size: .875rem; }
+  .navigation .navButton { padding-inline: .75rem; }
+  .wordmark { font-size: 1.35rem; }
+  .cards { grid-template-columns: 1fr; }
+}

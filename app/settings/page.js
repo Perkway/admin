@@ -20,9 +20,14 @@ export default async function Settings({ searchParams }) {
           <dt>Account ID</dt>
           <dd>{user.id}</dd>
         </dl>
+        <p><Link href="/admin">Employer portal</Link></p>
         {isAdmin(user) && <p><Link href="/dashboard">Admin dashboard</Link></p>}
         {signOutStatus === 'failed' && <p className="error" role="alert">Could not sign out. Try again.</p>}
         <form action={signOut}><button className="secondary">Sign out</button></form>
+      </section>
+      <section className="settings-card" aria-labelledby="bank-heading">
+        <h2 id="bank-heading">Bank accounts</h2>
+        <p><Link href="/settings/bank-accounts">Manage bank accounts</Link></p>
       </section>
     </PortalShell>
   )

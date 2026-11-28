@@ -47,7 +47,8 @@ export default async function BalanceDetails({ params, searchParams }) {
           <p className="muted">Balance will appear once Stripe is connected.</p>
         </section>
         <section className="balance-card">
-          <h2>Contribution settings</h2>
+          <h2>Contribution preferences</h2>
+          <p><Link href="/elections">Manage monthly elections</Link></p>
           {settings.error ? <p className="error">Could not load contribution settings.</p> : (
             <>
               <p>Employer match <strong>{match == null ? 'Not configured' : formatCents(match)}</strong></p>

@@ -96,3 +96,12 @@ a { color: var(--green); font-weight: 650; text-underline-offset: .18em; }
 .claim-row-summary strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .claim-status { display: inline-block; border-radius: .4rem; background: #e9f1e8; color: var(--green); padding: .15rem .5rem; font-size: .8rem; font-weight: 650; text-transform: capitalize; }
 .claim-notes { white-space: pre-wrap; }
+.bank-list { margin-bottom: 1rem; }
+.bank-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+.bank-list ~ button { margin-top: .75rem; }
+.plan-fieldset { display: grid; gap: .45rem; margin: .6rem 0 0; border: 1px solid var(--border); border-radius: .6rem; padding: .75rem; min-width: 0; }
+.plan-fieldset legend { font-weight: 650; }
+.checkbox-label { display: flex; align-items: center; gap: .5rem; }
+.amount-form input[type="checkbox"] { width: 1rem; min-height: auto; }
+
+.claim-detail-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }

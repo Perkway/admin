@@ -28,6 +28,9 @@ export default function ClaimForm({ submissionId }) {
       <input id="claim-amount" name="amount" value={values.amount} onChange={updateField} type="number" inputMode="decimal" min="0.01" max="21474836.47" step="0.01" required />
       <label htmlFor="claim-notes">Notes (optional)</label>
       <textarea id="claim-notes" name="notes" value={values.notes} onChange={updateField} rows={3} maxLength={1000} />
+      <label htmlFor="claim-document">Receipt or supporting document (optional)</label>
+      <input id="claim-document" name="document" type="file" accept="application/pdf,image/jpeg,image/png" aria-describedby="claim-document-hint" />
+      <p id="claim-document-hint" className="muted">PDF, JPG, or PNG. Maximum 3 MB.</p>
       {state?.error && <p className="error" role="alert">{state.error}</p>}
       <button disabled={pending}>{pending ? 'Submitting…' : 'Submit claim'}</button>
     </form>

@@ -9,6 +9,7 @@ export default async function Home() {
   return (
     <PortalShell current="home">
       <h1>Balances</h1>
+      <p><Link href="/elections">Manage monthly elections</Link></p>
       <p className="muted">No commuter benefits balances are available for your account yet.</p>
       <div className="balance-grid">
         {commuterBenefits.map(({ id, name }) => (

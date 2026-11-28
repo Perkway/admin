@@ -1,9 +1,8 @@
 'use server'
 
-import { createClient } from '@supabase/supabase-js'
 import { revalidatePath } from 'next/cache'
 import { commuterBenefits, parseCents } from '../../lib/commuter-benefits'
-import { isAdmin, requireUser, serverSupabase } from '../../lib/supabase'
+import { isAdmin, requireUser, serverSupabase, serviceSupabase } from '../../lib/supabase'
 
 export async function updateContribution(_previous, formData) {
   await requireUser()
@@ -36,11 +35,8 @@ export async function updateEmployerMatch(_previous, formData) {
     return { error: 'Enter a valid account ID and match amount in dollars.' }
   }
 
-  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!key) return { error: 'Employer match updates are unavailable in this environment.' }
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, key, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  })
+  const supabase = serviceSupabase()
+  if (!supabase) return { error: 'Employer match updates are unavailable in this environment.' }
   const { error } = await supabase.rpc('set_commuter_employer_match', {
     p_user_id: account,
     p_benefit_type: benefit,

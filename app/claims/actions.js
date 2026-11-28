@@ -72,5 +72,6 @@ export async function submitClaim(_previous, formData) {
   if (error) return { error: 'Could not submit your claim. Try again.' }
 
   revalidatePath('/claims')
+  revalidatePath('/staff/claims')
   redirect(`/claims/${id}`)
 }

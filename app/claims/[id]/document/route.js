@@ -4,10 +4,10 @@ import { requireUser, serverSupabase } from '../../../../lib/supabase'
 export async function GET(_request, { params }) {
   const { id } = await params
   if (!claimIdPattern.test(id)) return new Response('Document not found', { status: 404 })
-  const user = await requireUser()
+  await requireUser()
   const supabase = await serverSupabase()
   const { data: claim, error } = await supabase.from('commuter_claims')
-    .select('document_path, document_name').eq('id', id).eq('user_id', user.id).maybeSingle()
+    .select('document_path, document_name').eq('id', id).maybeSingle()
   if (error) return new Response('Could not load document', { status: 502 })
   if (!claim?.document_path) return new Response('Document not found', { status: 404 })
 

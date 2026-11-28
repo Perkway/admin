@@ -110,3 +110,4 @@ a { color: var(--green); font-weight: 650; text-underline-offset: .18em; }
 .roster-payroll > summary { color: var(--green); cursor: pointer; }
 .payroll-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
 .payroll-totals dd { margin: .35rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.claim-filter { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }

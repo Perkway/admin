@@ -17,6 +17,8 @@ export default async function Settings({ searchParams }) {
           <dd>{user.email}</dd>
           <dt>Email status</dt>
           <dd>Verified</dd>
+          <dt>Account ID</dt>
+          <dd>{user.id}</dd>
         </dl>
         {isAdmin(user) && <p><Link href="/dashboard">Admin dashboard</Link></p>}
         {signOutStatus === 'failed' && <p className="error" role="alert">Could not sign out. Try again.</p>}

@@ -16,11 +16,13 @@ export async function reviewClaim(_previous, formData) {
     return { error: 'Enter a reason for denial and keep notes to 1,000 characters or fewer.' }
   }
 
-  const { supabase } = await requireClaimReviewer()
-  const { data, error } = await supabase.from('commuter_claims')
-    .update({ status, review_note: note || null })
-    .eq('id', claimId).eq('status', 'submitted')
-    .select('id').maybeSingle()
+  const { user, supabase } = await requireClaimReviewer()
+  const { data, error } = await supabase.rpc('decide_commuter_claim', {
+    claim_id: claimId,
+    reviewer_id: user.id,
+    decision: status,
+    note: note || null,
+  })
   if (error) return { error: 'Could not save the review. Try again.' }
   if (!data) return { error: 'This claim was already reviewed or you don’t have permission to review it.' }
 

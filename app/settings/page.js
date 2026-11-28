@@ -1,14 +1,12 @@
 import Link from 'next/link'
 import PortalShell from '../portal-shell'
-import { isAdmin, requireUser, serverSupabase } from '../../lib/supabase'
+import { isAdmin, requireUser } from '../../lib/supabase'
 import { signOut } from '../sign-in/actions'
 
 export default async function Settings({ searchParams }) {
   const user = await requireUser()
   const { signOut: signOutStatus } = await searchParams
-  const supabase = await serverSupabase()
-  const { data: reviewer } = await supabase.from('perkway_claim_reviewers')
-    .select('user_id').eq('user_id', user.id).maybeSingle()
+  const platformAdmin = isAdmin(user)
 
   return (
     <PortalShell current="settings">
@@ -24,8 +22,8 @@ export default async function Settings({ searchParams }) {
           <dd>{user.id}</dd>
         </dl>
         <p><Link href="/admin">Employer portal</Link></p>
-        {reviewer && <p><Link href="/staff/claims">Perkway claim reviews</Link></p>}
-        {isAdmin(user) && <p><Link href="/dashboard">Admin dashboard</Link></p>}
+        {platformAdmin && <p><Link href="/staff/claims">Perkway claim reviews</Link></p>}
+        {platformAdmin && <p><Link href="/dashboard">Admin dashboard</Link></p>}
         {signOutStatus === 'failed' && <p className="error" role="alert">Could not sign out. Try again.</p>}
         <form action={signOut}><button className="secondary">Sign out</button></form>
       </section>

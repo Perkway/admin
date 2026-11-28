@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import AmountForm from '../balances/amount-form'
 import PortalShell from '../portal-shell'
 import { isAdmin, requireUser } from '../../lib/supabase'
+import StripeAccountForm from './stripe-account-form'
 
 export default async function Dashboard() {
   const user = await requireUser()
@@ -19,6 +20,11 @@ export default async function Dashboard() {
       <section className="balance-card transaction-card" aria-labelledby="match-title">
         <h2 id="match-title">Adjust employer match</h2>
         <AmountForm employer />
+      </section>
+      <section className="balance-card transaction-card" aria-labelledby="stripe-setup-title">
+        <h2 id="stripe-setup-title">Link employee Stripe account</h2>
+        {process.env.STRIPE_SECRET_KEY ? <StripeAccountForm />
+          : <p className="muted">Stripe account linking is unavailable in this environment.</p>}
       </section>
     </PortalShell>
   )

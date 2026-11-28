@@ -9,6 +9,7 @@ export default function PortalShell({ current, children }) {
         </Link>
         <nav aria-label="Main navigation" className="portal-nav">
           <Link href="/" aria-current={current === 'home' ? 'page' : undefined}>Home</Link>
+          <Link href="/claims" aria-current={current === 'claims' ? 'page' : undefined}>Claims</Link>
           <Link href="/settings" aria-current={current === 'settings' ? 'page' : undefined}>Settings</Link>
         </nav>
       </header>

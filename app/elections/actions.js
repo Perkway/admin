@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { claimIdPattern, isExpenseDate } from '../../lib/claims'
 import { commuterBenefits, parseCents } from '../../lib/commuter-benefits'
+import { isPayrollId } from '../../lib/payroll'
 import { isAdmin, requireUser, serverSupabase, serviceSupabase } from '../../lib/supabase'
 
 export async function saveElection(_previous, formData) {
@@ -32,6 +33,7 @@ export async function saveElection(_previous, formData) {
 
   revalidatePath('/elections')
   revalidatePath(`/admin/${employer}`)
+  revalidatePath(`/admin/${employer}/payroll`)
   return { message: 'Election saved.' }
 }
 
@@ -59,6 +61,7 @@ export async function saveEmployerPlan(_previous, formData) {
 
   revalidatePath('/admin')
   revalidatePath(`/admin/${employer}`)
+  revalidatePath(`/admin/${employer}/payroll`)
   revalidatePath('/elections')
   return { message: 'Company plan saved.' }
 }
@@ -86,6 +89,7 @@ export async function saveEnrollment(_previous, formData) {
   if (error) return { error: 'Could not save this employee’s eligibility.' }
 
   revalidatePath(`/admin/${employer}`)
+  revalidatePath(`/admin/${employer}/payroll`)
   revalidatePath('/elections')
   return { message: 'Eligibility saved.' }
 }
@@ -108,4 +112,28 @@ export async function createEmployer(_previous, formData) {
 
   revalidatePath('/admin')
   return { message: 'Company created and administrator assigned.' }
+}
+
+export async function savePayrollId(_previous, formData) {
+  await requireUser()
+  const employer = String(formData.get('employer') ?? '')
+  const employee = String(formData.get('employee') ?? '')
+  const payrollId = String(formData.get('payrollId') ?? '').trim()
+  if (!claimIdPattern.test(employer) || !claimIdPattern.test(employee)) {
+    return { error: 'Choose a valid employee account.' }
+  }
+  if (payrollId && !isPayrollId(payrollId)) {
+    return { error: 'Start with a letter or number and use up to 64 letters, numbers, dots, underscores, or hyphens.' }
+  }
+
+  const supabase = await serverSupabase()
+  const { data, error } = await supabase.from('employer_memberships')
+    .update({ payroll_id: payrollId || null }).eq('employer_id', employer).eq('user_id', employee)
+    .select('user_id').maybeSingle()
+  if (error?.code === '23505') return { error: 'This payroll ID is already assigned to another employee.' }
+  if (error || !data) return { error: 'Could not save this payroll ID.' }
+
+  revalidatePath(`/admin/${employer}`)
+  revalidatePath(`/admin/${employer}/payroll`)
+  return { message: 'Payroll ID saved.' }
 }

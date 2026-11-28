@@ -1,25 +1,19 @@
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 import PortalShell from '../../portal-shell'
-import { claimIdPattern, formatExpenseDate } from '../../../lib/claims'
+import { formatExpenseDate } from '../../../lib/claims'
 import { commuterBenefits, formatCents } from '../../../lib/commuter-benefits'
-import { requireUser, serverSupabase } from '../../../lib/supabase'
+import { requireEmployer } from '../../../lib/employer'
 import { ElectionForm, EmployerPlanForm, EnrollmentForm } from '../../elections/forms'
+import PayrollIdForm from './payroll-id-form'
 
 const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 export default async function Employer({ params }) {
   const { id } = await params
-  if (!claimIdPattern.test(id)) notFound()
-  const user = await requireUser()
-  const supabase = await serverSupabase()
-  const { data: membership } = await supabase.from('employer_admins')
-    .select('employers(*)').eq('employer_id', id).eq('user_id', user.id).maybeSingle()
-  if (!membership?.employers) notFound()
-  const employer = membership.employers
+  const { employer, supabase } = await requireEmployer(id)
 
   const [roster, nextMonth] = await Promise.all([
-    supabase.from('employer_memberships').select('user_id, starts_on, ends_on').eq('employer_id', id).order('user_id'),
+    supabase.from('employer_memberships').select('user_id, starts_on, ends_on, payroll_id').eq('employer_id', id).order('user_id'),
     supabase.rpc('commuter_election_month', { cutoff_day: employer.election_cutoff_day }),
   ])
   const month = nextMonth.data
@@ -32,6 +26,7 @@ export default async function Employer({ params }) {
     <PortalShell>
       <Link className="balance-back" href="/admin">← Companies</Link>
       <h1>{employer.name}</h1>
+      <p><Link href={`/admin/${id}/payroll`}>Payroll preview</Link></p>
       <div className="balance-grid">
         <section className="balance-card">
           <h2>Company plan</h2>
@@ -43,11 +38,17 @@ export default async function Employer({ params }) {
         </section>
       </div>
       <section className="balance-card transaction-card">
-        <h2>Employees</h2>
+        <h2 id="employees">Employees</h2>
         {roster.error ? <p className="error" role="alert">Could not load employees.</p> : employees.length ? (
           <ul className="claim-list bank-list">
-            {employees.map(({ user_id, starts_on, ends_on }) => (
-              <li key={user_id}><span>{user_id}</span><span className="muted">{formatExpenseDate(starts_on)}{ends_on ? ` – ${formatExpenseDate(ends_on)}` : ' onward'}</span></li>
+            {employees.map(({ user_id, starts_on, ends_on, payroll_id }) => (
+              <li key={user_id}>
+                <div>
+                  <div className="roster-account">{user_id}</div>
+                  <p className="muted">{formatExpenseDate(starts_on)}{ends_on ? ` – ${formatExpenseDate(ends_on)}` : ' onward'}</p>
+                  <PayrollIdForm employer={id} employee={user_id} payrollId={payroll_id} />
+                </div>
+              </li>
             ))}
           </ul>
         ) : <p className="muted">No employees enrolled.</p>}

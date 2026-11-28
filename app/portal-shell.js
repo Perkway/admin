@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AccountMenu from './account-menu'
 
 export default function PortalShell({ current, children }) {
   return (
@@ -12,6 +13,7 @@ export default function PortalShell({ current, children }) {
           <Link href="/claims" aria-current={current === 'claims' ? 'page' : undefined}>Claims</Link>
           <Link href="/settings" aria-current={current === 'settings' ? 'page' : undefined}>Settings</Link>
         </nav>
+        <AccountMenu />
       </header>
       <main>{children}</main>
     </div>

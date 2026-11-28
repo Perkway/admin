@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import PortalShell from '../portal-shell'
 import { isAdmin, requireUser, serverSupabase } from '../../lib/supabase'
 
@@ -7,6 +8,8 @@ export default async function EmployerPortal() {
   const supabase = await serverSupabase()
   const { data, error } = await supabase.from('employer_admins')
     .select('employers(id, name)').eq('user_id', user.id)
+  const platformAdmin = isAdmin(user)
+  if (!platformAdmin && !error && !data.length) redirect('/balances')
 
   return (
     <PortalShell>
@@ -16,7 +19,7 @@ export default async function EmployerPortal() {
           {data.map(({ employers }) => <li key={employers.id}><Link className="claim-row" href={`/admin/${employers.id}`}>{employers.name}</Link></li>)}
         </ul>
       ) : <p className="muted">You don’t manage any companies yet.</p>}
-      {isAdmin(user) && <p><Link href="/dashboard">Platform administration</Link></p>}
+      {platformAdmin && <p><Link href="/dashboard">Platform administration</Link></p>}
     </PortalShell>
   )
 }

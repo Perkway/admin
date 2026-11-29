@@ -38,7 +38,7 @@ a { color: var(--green); font-weight: 650; text-underline-offset: .18em; }
 .account-details dd { margin: 0 0 .5rem; color: var(--muted); overflow-wrap: anywhere; }
 
 .portal-brand { color: inherit; text-decoration: none; }
-.portal-nav { display: flex; gap: .25rem; }
+.portal-nav { display: flex; flex-wrap: wrap; gap: .25rem; }
 .portal-nav a {
   padding: .55rem .75rem;
   border-radius: .55rem;
@@ -145,11 +145,13 @@ a { color: var(--green); font-weight: 650; text-underline-offset: .18em; }
 .plan-fieldset legend { font-weight: 650; }
 .checkbox-label { display: flex; align-items: center; gap: .5rem; }
 .amount-form input[type="checkbox"] { width: 1rem; min-height: auto; }
+.activation-form { max-width: none; }
+.activation-agreement { padding: .65rem 0; }
+.activation-agreement + .activation-agreement { border-top: 1px solid var(--border); }
+.activation-agreement label { margin-top: .35rem; }
+.activation-agreement input { flex-shrink: 0; }
 
 .claim-detail-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
-.roster-account, .roster-payroll { overflow-wrap: anywhere; }
-.roster-payroll { margin-top: .4rem; }
-.roster-payroll > summary { color: var(--green); cursor: pointer; }
 .payroll-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
 .payroll-totals dd { margin: .35rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .claim-filter { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }

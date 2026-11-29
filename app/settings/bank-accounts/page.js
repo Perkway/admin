@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import PortalShell from '../../portal-shell'
-import { requireUser } from '../../../lib/supabase'
+import { requireEmployee } from '../../../lib/portal-access'
 import { bankCustomer, stripeBankConfig } from '../../../lib/stripe-banks'
 import BankControls from './bank-controls'
 
 export default async function BankAccounts() {
-  const user = await requireUser()
+  const user = await requireEmployee()
   const config = stripeBankConfig()
   const accounts = []
   let error

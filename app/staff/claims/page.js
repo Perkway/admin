@@ -20,7 +20,7 @@ export default async function StaffClaims({ searchParams }) {
     .order('submitted_at', { ascending: false }).order('id', { ascending: false }).range(offset, offset + pageSize)
 
   return (
-    <PortalShell>
+    <PortalShell portal="platform" current="claims">
       <Link className="balance-back" href="/settings">← Settings</Link>
       <h1>Perkway claim reviews</h1>
       <nav className="portal-nav claim-filter" aria-label="Claim status">

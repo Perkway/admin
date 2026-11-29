@@ -20,7 +20,7 @@ export default function ClaimSummary({ claim, showEmployee = false }) {
         <dd><time dateTime={claim.expense_date}>{formatExpenseDate(claim.expense_date)}</time></dd>
         <dt>Submitted</dt>
         <dd><time dateTime={claim.submitted_at}>{formatSubmittedDate(claim.submitted_at)}</time></dd>
-        {claim.document_name && <><dt>Supporting document</dt><dd><a href={`/claims/${claim.id}/document`}>{claim.document_name}</a></dd></>}
+        {claim.document_name && <><dt>Supporting document</dt><dd><a href={`${showEmployee ? '/staff' : ''}/claims/${claim.id}/document`}>{claim.document_name}</a></dd></>}
         {claim.notes && <><dt>Notes</dt><dd className="claim-notes">{claim.notes}</dd></>}
         {claim.reviewed_at && <><dt>Reviewed on</dt><dd><time dateTime={claim.reviewed_at}>{formatSubmittedDate(claim.reviewed_at)}</time></dd></>}
         {claim.review_note && <><dt>Reviewer note</dt><dd className="claim-notes">{claim.review_note}</dd></>}

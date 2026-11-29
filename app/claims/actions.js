@@ -5,10 +5,11 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { claimIdPattern, isExpenseDate } from '../../lib/claims'
 import { commuterBenefits, parseCents } from '../../lib/commuter-benefits'
-import { requireUser, serverSupabase } from '../../lib/supabase'
+import { requireEmployee } from '../../lib/portal-access'
+import { serverSupabase } from '../../lib/supabase'
 
 export async function submitClaim(_previous, formData) {
-  const user = await requireUser()
+  const user = await requireEmployee()
   const id = String(formData.get('submissionId') ?? '')
   const benefit = formData.get('benefit')
   const expenseDate = String(formData.get('expenseDate') ?? '')

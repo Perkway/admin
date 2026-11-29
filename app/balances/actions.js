@@ -2,10 +2,11 @@
 
 import { revalidatePath } from 'next/cache'
 import { commuterBenefits, parseCents } from '../../lib/commuter-benefits'
+import { requireEmployee } from '../../lib/portal-access'
 import { isAdmin, requireUser, serverSupabase, serviceSupabase } from '../../lib/supabase'
 
 export async function updateContribution(_previous, formData) {
-  await requireUser()
+  await requireEmployee()
   const benefit = formData.get('benefit')
   const cents = parseCents(formData.get('amount'))
   if (!commuterBenefits.some(({ id }) => id === benefit) || cents === null) {

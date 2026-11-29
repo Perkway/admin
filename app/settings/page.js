@@ -1,12 +1,10 @@
 import Link from 'next/link'
+import { SignOutForm } from '../account-menu'
 import PortalShell from '../portal-shell'
-import { isAdmin, requireUser } from '../../lib/supabase'
-import { signOut } from '../sign-in/actions'
+import { requireEmployee } from '../../lib/portal-access'
 
-export default async function Settings({ searchParams }) {
-  const user = await requireUser()
-  const { signOut: signOutStatus } = await searchParams
-  const platformAdmin = isAdmin(user)
+export default async function Settings() {
+  const user = await requireEmployee()
 
   return (
     <PortalShell current="settings">
@@ -21,11 +19,7 @@ export default async function Settings({ searchParams }) {
           <dt>Account ID</dt>
           <dd>{user.id}</dd>
         </dl>
-        <p><Link href="/admin">Employer portal</Link></p>
-        {platformAdmin && <p><Link href="/staff/claims">Perkway claim reviews</Link></p>}
-        {platformAdmin && <p><Link href="/dashboard">Admin dashboard</Link></p>}
-        {signOutStatus === 'failed' && <p className="error" role="alert">Could not sign out. Try again.</p>}
-        <form action={signOut}><button className="secondary">Sign out</button></form>
+        <SignOutForm buttonClass="secondary" />
       </section>
       <section className="settings-card" aria-labelledby="bank-heading">
         <h2 id="bank-heading">Bank accounts</h2>

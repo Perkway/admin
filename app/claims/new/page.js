@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import Link from 'next/link'
 import PortalShell from '../../portal-shell'
-import { requireUser } from '../../../lib/supabase'
+import { requireEmployee } from '../../../lib/portal-access'
 import ClaimForm from './claim-form'
 
 export default async function NewClaim() {
-  await requireUser()
+  await requireEmployee()
   return (
     <PortalShell current="claims">
       <Link className="balance-back" href="/claims">← All claims</Link>

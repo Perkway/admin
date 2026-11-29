@@ -1,11 +1,11 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { requireUser } from '../../../lib/supabase'
+import { requireEmployee } from '../../../lib/portal-access'
 import { bankCustomer, stripeBankConfig } from '../../../lib/stripe-banks'
 
 export async function startBankLink() {
-  const user = await requireUser()
+  const user = await requireEmployee()
   const config = stripeBankConfig()
   if (!config) return { error: 'Bank linking is unavailable right now.' }
 
@@ -37,7 +37,7 @@ export async function startBankLink() {
 }
 
 export async function disconnectBank(accountId) {
-  const user = await requireUser()
+  const user = await requireEmployee()
   const config = stripeBankConfig()
   if (!config || !/^fca_[A-Za-z0-9]+$/.test(accountId)) return { error: 'Bank account unavailable.' }
 

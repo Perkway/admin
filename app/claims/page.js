@@ -3,12 +3,13 @@ import { notFound } from 'next/navigation'
 import PortalShell from '../portal-shell'
 import { formatExpenseDate } from '../../lib/claims'
 import { commuterBenefits, formatCents } from '../../lib/commuter-benefits'
-import { requireUser, serverSupabase } from '../../lib/supabase'
+import { requireEmployee } from '../../lib/portal-access'
+import { serverSupabase } from '../../lib/supabase'
 
 const pageSize = 25
 
 export default async function Claims({ searchParams }) {
-  const user = await requireUser()
+  const user = await requireEmployee()
   const { page: pageParam } = await searchParams
   const requestedPage = Number(pageParam)
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1

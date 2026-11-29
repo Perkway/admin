@@ -24,7 +24,7 @@ export default async function Payroll({ params, searchParams }) {
     preview = await payrollPreview(supabase, employer, month)
   } catch {
     return (
-      <PortalShell>
+      <PortalShell portal="employer" current="payroll">
         <Link className="balance-back" href={companyPath}>← {employer.name}</Link>
         <h1>Payroll preview</h1>
         <p className="error" role="alert">Could not load payroll elections. Try reloading the page.</p>
@@ -34,7 +34,7 @@ export default async function Payroll({ params, searchParams }) {
 
   const canExport = preview.rows.length > 0 && preview.missingIdCount === 0
   return (
-    <PortalShell>
+    <PortalShell portal="employer" current="payroll">
       <Link className="balance-back" href={companyPath}>← {employer.name}</Link>
       <h1>Payroll preview</h1>
       <p className="muted">Review employee deductions before running payroll.</p>
@@ -55,7 +55,7 @@ export default async function Payroll({ params, searchParams }) {
         </dl>
         {preview.excludedCount > 0 && <p className="muted">{preview.excludedCount} election(s) excluded under current eligibility or plan settings.</p>}
         {preview.missingIdCount > 0 && (
-          <p role="alert" className="error">Set payroll IDs for {preview.missingIdCount} employee(s) in <Link href={`${companyPath}#employees`}>Employees</Link> to export.</p>
+          <p role="alert" className="error">Set payroll IDs for {preview.missingIdCount} employee(s) in <Link href={`/admin/employees?company=${id}`}>Employees</Link> to export.</p>
         )}
         {canExport && <a className="primary-link" href={exportHref}>Download preview CSV</a>}
         {preview.rows.length === 0 ? <p className="muted">No positive deductions for this benefit month.</p> : (

@@ -1,10 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { signOut } from './sign-in/actions'
 
-export default function AccountMenu() {
+export default function AccountMenu({ showSettings }) {
   const dropdown = useRef(null)
 
   useEffect(() => {
@@ -31,13 +31,21 @@ export default function AccountMenu() {
     >
       <summary>Account <span aria-hidden="true">▾</span></summary>
       <div className="portal-account-panel">
-        <Link href="/settings#account-heading" onClick={() => { dropdown.current.open = false }}>
+        {showSettings && <Link href="/settings#account-heading" onClick={() => { dropdown.current.open = false }}>
           Account settings
-        </Link>
-        <form action={signOut}>
-          <button type="submit">Sign out</button>
-        </form>
+        </Link>}
+        <SignOutForm />
       </div>
     </details>
+  )
+}
+
+export function SignOutForm({ buttonClass }) {
+  const [state, submit, pending] = useActionState(signOut, null)
+  return (
+    <form action={submit}>
+      <button className={buttonClass} type="submit" disabled={pending}>{pending ? 'Signing out…' : 'Sign out'}</button>
+      {state?.error && <p className="error" role="alert">{state.error}</p>}
+    </form>
   )
 }

@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import PortalShell from '../portal-shell'
 import { commuterBenefits, formatCents } from '../../lib/commuter-benefits'
-import { requireUser, serverSupabase } from '../../lib/supabase'
+import { requireEmployee } from '../../lib/portal-access'
+import { serverSupabase } from '../../lib/supabase'
 import { ElectionForm } from './forms'
 
 const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 export default async function Elections() {
-  const user = await requireUser()
+  const user = await requireEmployee()
   const supabase = await serverSupabase()
   const { data: memberships, error } = await supabase.from('employer_memberships')
     .select('starts_on, ends_on, employers(*)').eq('user_id', user.id)

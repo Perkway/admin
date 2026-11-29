@@ -1,8 +1,8 @@
 'use server'
 
-import Stripe from 'stripe'
 import { claimIdPattern } from '../../lib/claims'
-import { isAdmin, requireUser, serviceSupabase } from '../../lib/supabase'
+import { employeeAccountIncludes, employeeStripeConfig, hasRecipientTransfers, isPlatformManagedAccount } from '../../lib/employee-stripe-account'
+import { isAdmin, requireUser } from '../../lib/supabase'
 
 export async function linkStripeAccount(_previous, formData) {
   const user = await requireUser()
@@ -14,20 +14,25 @@ export async function linkStripeAccount(_previous, formData) {
     return { error: 'Enter a Perkway account ID and a Stripe connected account ID.' }
   }
 
-  const key = process.env.STRIPE_SECRET_KEY
-  const mode = /^(?:sk|rk)_(test|live)_/.exec(key ?? '')?.[1]
-  const supabase = serviceSupabase()
-  if (!supabase || !mode) return { error: 'Stripe account linking is unavailable in this environment.' }
+  const config = employeeStripeConfig()
+  if (!config) return { error: 'Stripe account linking is unavailable in this environment.' }
 
-  const stripe = new Stripe(key)
+  const { stripe, supabase, mode } = config
   let platformId
   try {
     const [platform, connected] = await Promise.all([
       stripe.accounts.retrieveCurrent(),
-      stripe.accounts.retrieve(connectedId),
+      stripe.v2.core.accounts.retrieve(connectedId, { include: employeeAccountIncludes }),
     ])
-    if (platform.id === connected.id || connected.id !== connectedId) {
+    if (platform.id === connected.id || connected.id !== connectedId || connected.closed ||
+        connected.livemode !== (mode === 'live')) {
       return { error: 'Choose a connected account under the configured Stripe platform.' }
+    }
+    if (!hasRecipientTransfers(connected)) {
+      return { error: 'Choose an Accounts v2 recipient with transfers requested and no merchant configuration.' }
+    }
+    if (!isPlatformManagedAccount(connected)) {
+      return { error: 'Choose a Custom connected account that lets Perkway collect onboarding requirements.' }
     }
     platformId = platform.id
   } catch {

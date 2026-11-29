@@ -16,7 +16,7 @@ export default async function ReviewClaim({ params }) {
   if (!error && !claim) notFound()
 
   return (
-    <PortalShell>
+    <PortalShell portal="platform" current="claims">
       <Link className="balance-back" href="/staff/claims">← Claim reviews</Link>
       <h1>Review claim</h1>
       {error ? <p className="error" role="alert">Could not load this claim.</p> : (

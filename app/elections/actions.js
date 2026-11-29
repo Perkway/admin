@@ -1,13 +1,18 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { claimIdPattern, isExpenseDate } from '../../lib/claims'
 import { commuterBenefits, parseCents } from '../../lib/commuter-benefits'
+import { employeeStripeConfig, ensureEmployeeStripeAccount, stripeConnectSetupError } from '../../lib/employee-stripe-account'
+import { requireEmployer } from '../../lib/employer'
 import { isPayrollId } from '../../lib/payroll'
+import { benefitActivationPath, portalHome } from '../../lib/portal-access'
 import { isAdmin, requireUser, serverSupabase, serviceSupabase } from '../../lib/supabase'
 
 export async function saveElection(_previous, formData) {
-  await requireUser()
+  const supabase = await serverSupabase()
+  const user = await requireUser(supabase)
   const employer = String(formData.get('employer') ?? '')
   const employee = String(formData.get('employee') ?? '')
   const benefit = formData.get('benefit')
@@ -20,7 +25,9 @@ export async function saveElection(_previous, formData) {
     return { error: 'Check the employee, benefit, month, and contribution amount.' }
   }
 
-  const supabase = await serverSupabase()
+  const home = await portalHome(supabase, user)
+  if (home === benefitActivationPath) redirect(home)
+  if (home !== '/balances') await requireEmployer(employer)
   const { error } = await supabase.from('commuter_elections').upsert({
     employer_id: employer,
     user_id: employee,
@@ -32,6 +39,7 @@ export async function saveElection(_previous, formData) {
   if (error) return { error: 'Could not save the election. Try again.' }
 
   revalidatePath('/elections')
+  revalidatePath('/admin/benefits')
   revalidatePath(`/admin/${employer}`)
   revalidatePath(`/admin/${employer}/payroll`)
   return { message: 'Election saved.' }
@@ -60,6 +68,7 @@ export async function saveEmployerPlan(_previous, formData) {
   if (error || !data) return { error: 'Could not update this company’s plan.' }
 
   revalidatePath('/admin')
+  revalidatePath('/admin/benefits')
   revalidatePath(`/admin/${employer}`)
   revalidatePath(`/admin/${employer}/payroll`)
   revalidatePath('/elections')
@@ -67,7 +76,6 @@ export async function saveEmployerPlan(_previous, formData) {
 }
 
 export async function saveEnrollment(_previous, formData) {
-  await requireUser()
   const employer = String(formData.get('employer') ?? '')
   const employee = String(formData.get('employee') ?? '').trim()
   const startsOn = String(formData.get('startsOn') ?? '')
@@ -78,7 +86,22 @@ export async function saveEnrollment(_previous, formData) {
     return { error: 'Enter an account ID and valid eligibility dates.' }
   }
 
-  const supabase = await serverSupabase()
+  const { supabase } = await requireEmployer(employer)
+  const { data: membership, error: membershipError } = await supabase.from('employer_memberships')
+    .select('user_id').eq('employer_id', employer).eq('user_id', employee).maybeSingle()
+  if (membershipError) return { error: 'Could not check the employee’s enrollment.' }
+
+  if (!membership) {
+    const stripe = employeeStripeConfig()
+    if (!stripe) return { error: 'Stripe account provisioning is unavailable in this environment.' }
+    try {
+      const result = await ensureEmployeeStripeAccount(stripe, employee)
+      if (result.error) return result
+    } catch (error) {
+      return { error: stripeConnectSetupError(error) ?? 'Could not set up the employee’s Stripe account. Try again.' }
+    }
+  }
+
   const { error } = await supabase.from('employer_memberships').upsert({
     employer_id: employer,
     user_id: employee,
@@ -88,6 +111,8 @@ export async function saveEnrollment(_previous, formData) {
   if (error?.code === '23503') return { error: 'Employee account not found.' }
   if (error) return { error: 'Could not save this employee’s eligibility.' }
 
+  revalidatePath('/admin/employees')
+  revalidatePath('/admin/benefits')
   revalidatePath(`/admin/${employer}`)
   revalidatePath(`/admin/${employer}/payroll`)
   revalidatePath('/elections')
@@ -114,26 +139,34 @@ export async function createEmployer(_previous, formData) {
   return { message: 'Company created and administrator assigned.' }
 }
 
-export async function savePayrollId(_previous, formData) {
-  await requireUser()
-  const employer = String(formData.get('employer') ?? '')
-  const employee = String(formData.get('employee') ?? '')
+export async function saveEmployeeDetails(employer, employee, _previous, formData) {
   const payrollId = String(formData.get('payrollId') ?? '').trim()
+  const startsOn = String(formData.get('startsOn') ?? '')
+  const endsOn = String(formData.get('endsOn') ?? '')
   if (!claimIdPattern.test(employer) || !claimIdPattern.test(employee)) {
     return { error: 'Choose a valid employee account.' }
+  }
+  if (!isExpenseDate(startsOn) || (endsOn && (!isExpenseDate(endsOn) || endsOn < startsOn))) {
+    return { error: 'Enter valid eligibility dates. The end date must be on or after the start date.' }
   }
   if (payrollId && !isPayrollId(payrollId)) {
     return { error: 'Start with a letter or number and use up to 64 letters, numbers, dots, underscores, or hyphens.' }
   }
 
-  const supabase = await serverSupabase()
+  const { supabase } = await requireEmployer(employer)
   const { data, error } = await supabase.from('employer_memberships')
-    .update({ payroll_id: payrollId || null }).eq('employer_id', employer).eq('user_id', employee)
+    .update({ payroll_id: payrollId || null, starts_on: startsOn, ends_on: endsOn || null })
+    .eq('employer_id', employer).eq('user_id', employee)
     .select('user_id').maybeSingle()
   if (error?.code === '23505') return { error: 'This payroll ID is already assigned to another employee.' }
-  if (error || !data) return { error: 'Could not save this payroll ID.' }
+  if (error) return { error: 'Could not save the employee details.' }
+  if (!data) return { error: 'This employee is no longer enrolled in the company.' }
 
+  revalidatePath('/admin/employees')
+  revalidatePath('/admin/benefits')
   revalidatePath(`/admin/${employer}`)
+  revalidatePath(`/admin/${employer}/employees/${employee}`)
   revalidatePath(`/admin/${employer}/payroll`)
-  return { message: 'Payroll ID saved.' }
+  revalidatePath('/elections')
+  return { message: 'Employee details saved.' }
 }
